@@ -186,3 +186,125 @@ I configured the script to run using the SYSTEM account with 64-bit PowerShell.
 The script also saved a report locally, which I opened in PowerShell to verify the results.
 
 **Completed:** November 23, 2026.
+
+## Microsoft Teams Administration and Policy Management
+
+I used the Microsoft Teams admin center to practice managing teams, users, channel permissions, messaging policies, and meeting policies in my Grindzik IT Lab Microsoft 365 tenant.
+
+I worked with three existing Entra ID accounts to configure different access levels and verify how administrative policies affect the Teams user experience.
+
+### Team creation and membership management
+
+I created a private team named **Grindzik IT Support Lab** and configured the following roles:
+
+| User | Team role |
+|---|---|
+| Gus Meyer | Owner |
+| Tezca Vector | Member |
+| Entra Test User | Member |
+
+I created two additional channels:
+
+- **Help Desk:** A standard channel accessible to all team members.
+- **IT Administration:** A private channel restricted to selected members.
+
+I added Tezca Vector to the private channel while leaving Entra Test User outside its membership.
+
+I verified that Tezca Vector could see IT Administration in Teams, while Entra Test User could access General and Help Desk but could not see the private channel.
+
+**Authorized access — Tezca Vector:**
+
+![Tezca Vector authorized private channel access](screenshots/teams-private-channel-authorized.webp)
+
+**Restricted access — Entra Test User:**
+
+![Entra Test User restricted private channel access](screenshots/teams-private-channel-restricted.webp)
+
+### Microsoft Teams licensing troubleshooting
+
+When I initially attempted to sign in to Teams using Tezca Vector, Microsoft displayed an organization access error.
+
+I investigated the account in **Microsoft 365 admin center → Users → Active users → Licenses and apps**.
+
+I discovered that Microsoft Teams was not enabled for the account under its assigned license. After enabling the Teams service, Tezca Vector successfully accessed Teams.
+
+This exercise demonstrated the importance of verifying service licensing when troubleshooting application access rather than assuming a team membership or authentication problem.
+
+### Custom messaging policy
+
+I created a messaging policy named `IT Support - Restricted Messaging` and assigned it to Entra Test User.
+
+I configured the policy to allow regular communication while restricting message modification:
+
+| Setting | Configuration |
+|---|---|
+| Chat | On |
+| Group chat | On |
+| Edit sent messages | Off |
+| Delete sent messages | Off |
+| Delete chat | Off |
+
+I tested the policy in the Help Desk channel.
+
+Entra Test User could successfully post messages, but Edit and Delete were not available in the message controls I inspected.
+
+For comparison, Gus Meyer retained the Global messaging policy and could edit his own messages. I also verified that his team-owner permissions exposed additional message management controls.
+
+### Custom meeting policy
+
+I created a second policy named `IT Support - Restricted Meetings` and assigned it to Entra Test User.
+
+The policy was configured with:
+
+| Meeting feature | Restricted policy |
+|---|---|
+| Screen sharing | Not enabled |
+| Meeting recording | Off |
+| Transcription | Off |
+| Meeting chat | On for everyone |
+
+I verified the effective policy assignment in the Teams admin center and then organized a test meeting using Entra Test User.
+
+During the meeting, recording and transcription were locked. The screen-sharing panel did not offer the normal desktop, window, or browser-tab sharing option. Meeting chat remained operational, and I successfully sent a test message.
+
+**Restricted recording and transcription:**
+
+![Restricted Teams recording and transcription controls](screenshots/teams-restricted-recording-transcription.png)
+
+**Restricted screen sharing:**
+
+![Restricted Teams screen-sharing controls](screenshots/teams-restricted-screen-sharing.png)
+
+### Global meeting policy comparison
+
+I started a separate meeting using Gus Meyer, whose account retained the Global meeting policy.
+
+I verified that recording and transcription controls were available, successfully started live transcription, and confirmed that Teams recognized my spoken test phrases.
+
+I also checked the Share menu and confirmed that Gus Meyer could access the normal screen, window, or tab sharing option.
+
+**Successful live transcription:**
+
+![Teams live transcription under Global meeting policy](screenshots/teams-global-transcription.png)
+
+**Global screen-sharing permissions:**
+
+![Teams screen sharing available under Global meeting policy](screenshots/teams-global-screen-sharing.png)
+
+### Results and skills demonstrated
+
+Through these exercises, I configured and tested Microsoft Teams administration using multiple user accounts with different permissions.
+
+**Results:**
+
+- Created a private Microsoft Teams workspace with owner and member roles.
+- Verified standard and private channel access using different accounts.
+- Diagnosed and resolved a Teams service licensing problem.
+- Created and assigned custom messaging and meeting policies.
+- Verified message editing restrictions through the Teams interface.
+- Confirmed recording, transcription, and screen-sharing restrictions in an actual meeting.
+- Successfully tested live transcription using an unrestricted account.
+
+**Skills practiced:** Microsoft Teams administration, Microsoft 365 licensing, Microsoft Entra ID user management, collaboration permissions, Teams messaging policies, meeting policies, access control, service troubleshooting, and policy verification.
+
+**Completed:** December 1, 2026.
