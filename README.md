@@ -324,6 +324,8 @@ The exercise focused on identifying conflicting policy assignments, examining de
 
 ### Initial configuration
 
+![Original SmartScreen policy](screenshots/intune-smartscreen-original-policy.png)
+
 The Windows 11 Enterprise VM was enrolled in Intune and assigned to the `Intune Test Devices` group.
 
 The existing configuration profile, `WIN11 - Security Baseline - Test`, enforced Microsoft Defender SmartScreen.
@@ -362,6 +364,8 @@ I also removed additional settings unintentionally selected from the catalog, re
 
 ### Conflict detection
 
+![Intune SmartScreen policy conflict](screenshots/intune-smartscreen-conflict.png)
+
 After assigning the temporary policy, Intune reported:
 
 | Deployment status | Devices |
@@ -377,6 +381,8 @@ This confirmed that Intune recognized the competing configuration instructions.
 
 ### Endpoint verification
 
+![SmartScreen enabled during conflict](screenshots/intune-smartscreen-endpoint-verification.png)
+
 I opened Microsoft Edge on the managed Windows 11 VM and navigated to:
 
 `edge://policy`
@@ -390,6 +396,8 @@ The policy remained mandatory, device-scoped, and showed a status of `OK`.
 This demonstrated that a reported Intune configuration conflict does not, by itself, establish which setting is being enforced on the endpoint.
 
 ### Remediation
+
+![Intune successful policy synchronization](screenshots/intune-smartscreen-sync-success.png)
 
 To resolve the competing assignments, I removed the `Intune Test Devices` group from the temporary SmartScreen Conflict Lab profile.
 
@@ -413,6 +421,8 @@ Following the assignment removal, the next synchronization reported 3 of 3 succe
 
 ### Post-remediation verification
 
+![SmartScreen remains enabled](screenshots/intune-smartscreen-post-remediation.png)
+
 I returned to `edge://policy` and verified that Microsoft Defender SmartScreen remained enabled.
 
 The endpoint continued to report:
@@ -424,6 +434,10 @@ The endpoint continued to report:
 - Status: `OK`
 
 The original Security Baseline's detailed Intune report continued to display a conflict at the time of the final check. Its recorded device status predated the successful synchronization, indicating that delayed reporting was a possible explanation.
+
+**Outstanding reporting status:**
+
+![Intune delayed conflict report](screenshots/intune-smartscreen-reporting-delay.png)
 
 **Final reporting status:** Pending verification. Successful synchronization and endpoint enforcement were confirmed, but clearance of the detailed conflict report had not yet been observed.
 
