@@ -308,3 +308,139 @@ Through these exercises, I configured and tested Microsoft Teams administration 
 **Skills practiced:** Microsoft Teams administration, Microsoft 365 licensing, Microsoft Entra ID user management, collaboration permissions, Teams messaging policies, meeting policies, access control, service troubleshooting, and policy verification.
 
 **Completed:** December 1, 2026.
+
+## Intune Configuration Conflict Troubleshooting — Microsoft Defender SmartScreen
+
+**Lab completed:** December 2, 2026  
+**Environment:** Microsoft Intune, Microsoft Entra ID, Windows 11 Enterprise, VMware Workstation  
+**Managed device:** `DESKTOP-90FTT4M`  
+**Status:** Endpoint enforcement verified; final Intune reporting reconciliation pending
+
+### Objective
+
+Simulate and troubleshoot an Intune configuration conflict by deploying two Windows Settings Catalog profiles that assign opposing values to the same Microsoft Edge SmartScreen setting.
+
+The exercise focused on identifying conflicting policy assignments, examining device configuration reports, verifying effective policy enforcement on the Windows endpoint, and restoring the intended configuration.
+
+### Initial configuration
+
+The Windows 11 Enterprise VM was enrolled in Intune and assigned to the `Intune Test Devices` group.
+
+The existing configuration profile, `WIN11 - Security Baseline - Test`, enforced Microsoft Defender SmartScreen.
+
+Initial verification through `edge://policy` confirmed:
+
+| Property | Observed value |
+|---|---|
+| Policy | SmartScreenEnabled |
+| Value | true |
+| Source | Platform |
+| Applies to | Device |
+| Level | Mandatory |
+| Status | OK |
+
+The original profile initially reported one successful device with no configuration conflicts.
+
+### Simulating the configuration conflict
+
+I created a temporary Settings Catalog profile named:
+
+`WIN11 - SmartScreen Conflict Lab`
+
+The policy was configured to disable Microsoft Defender SmartScreen, directly opposing the existing profile.
+
+| Configuration | Original profile | Test profile |
+|---|---|---|
+| Setting | Configure Microsoft Defender SmartScreen | Configure Microsoft Defender SmartScreen |
+| Value | Enabled | Disabled |
+| Policy category | Microsoft Edge / SmartScreen settings | Microsoft Edge / SmartScreen settings |
+| Assignment | Intune Test Devices | Intune Test Devices |
+
+During configuration, I identified and corrected an important difference between Microsoft Edge mandatory policies and recommended settings that users can override.
+
+I also removed additional settings unintentionally selected from the catalog, retaining only the single SmartScreen setting needed for the test.
+
+### Conflict detection
+
+After assigning the temporary policy, Intune reported:
+
+| Deployment status | Devices |
+|---|---:|
+| Succeeded | 0 |
+| Error | 0 |
+| Conflict | 1 |
+| In progress | 0 |
+
+Both the existing Security Baseline and the temporary SmartScreen policy subsequently reported a configuration conflict.
+
+This confirmed that Intune recognized the competing configuration instructions.
+
+### Endpoint verification
+
+I opened Microsoft Edge on the managed Windows 11 VM and navigated to:
+
+`edge://policy`
+
+Despite the cloud-side configuration conflict, the effective browser policy continued to report:
+
+`SmartScreenEnabled = true`
+
+The policy remained mandatory, device-scoped, and showed a status of `OK`.
+
+This demonstrated that a reported Intune configuration conflict does not, by itself, establish which setting is being enforced on the endpoint.
+
+### Remediation
+
+To resolve the competing assignments, I removed the `Intune Test Devices` group from the temporary SmartScreen Conflict Lab profile.
+
+I preserved the original Security Baseline configuration and left the BitLocker encryption profile unchanged.
+
+I then initiated a remote synchronization from the Intune admin center.
+
+**Synchronization results:**
+
+| Component | Result |
+|---|---|
+| Device notification | Completed |
+| Policies | 3 of 3 succeeded |
+| Applications | Completed |
+| Scripts | Completed; no updates |
+| Device compliance | Compliant |
+
+The earlier synchronization had reported only 2 of 4 policy operations succeeded.
+
+Following the assignment removal, the next synchronization reported 3 of 3 successful policy operations.
+
+### Post-remediation verification
+
+I returned to `edge://policy` and verified that Microsoft Defender SmartScreen remained enabled.
+
+The endpoint continued to report:
+
+- Policy value: `true`
+- Source: `Platform`
+- Scope: `Device`
+- Enforcement level: `Mandatory`
+- Status: `OK`
+
+The original Security Baseline's detailed Intune report continued to display a conflict at the time of the final check. Its recorded device status predated the successful synchronization, indicating that delayed reporting was a possible explanation.
+
+**Final reporting status:** Pending verification. Successful synchronization and endpoint enforcement were confirmed, but clearance of the detailed conflict report had not yet been observed.
+
+### Results and skills demonstrated
+
+This exercise provided practical experience in:
+
+- Creating and assigning Windows Settings Catalog profiles.
+- Understanding mandatory versus user-overridable Microsoft Edge policies.
+- Diagnosing conflicting Intune configuration assignments.
+- Using device and per-setting reports to investigate policy status.
+- Verifying effective policy enforcement through `edge://policy`.
+- Removing conflicting group assignments without modifying the original baseline.
+- Initiating remote device synchronization.
+- Distinguishing cloud reporting delays from endpoint configuration state.
+- Preserving a VMware snapshot before making controlled configuration changes.
+
+**Key takeaway:** Successful troubleshooting requires comparing Intune's reported configuration state with the actual settings enforced on the managed endpoint, rather than relying on a single dashboard status.
+
+**Exercise date:** December 2, 2026.
