@@ -181,6 +181,18 @@ The broader organization-wide MFA policy continued to evaluate successfully.
 
 This demonstrated policy scoping through Microsoft Entra security-group membership.
 
+### Conditional Access Validation Screenshots
+
+**Before removing the user from the SOC Analysts group:**
+
+![Conditional Access evaluation before group removal](../screenshots/entra-conditional-access-before.png)
+
+**After removing the user from the SOC Analysts group:**
+
+![Conditional Access evaluation after group removal](../screenshots/entra-conditional-access-after.png)
+
+The results demonstrate that CA001 stopped applying after the user was removed from the targeted security group, while CA002 continued to evaluate successfully. Both policies remained in Report-only mode.
+
 ## 8. Security Defaults and MFA
 
 During sign-in analysis, Microsoft Entra reported:
