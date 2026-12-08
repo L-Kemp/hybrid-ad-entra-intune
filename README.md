@@ -458,3 +458,15 @@ This exercise provided practical experience in:
 **Key takeaway:** Successful troubleshooting requires comparing Intune's reported configuration state with the actual settings enforced on the managed endpoint, rather than relying on a single dashboard status.
 
 **Exercise date:** December 2, 2026.
+
+## Technical Documentation
+
+Detailed implementation procedures, security configuration results, and validation exercises are available below.
+
+| Documentation | Description |
+|---|---|
+| [Hybrid AD, Entra ID & Intune Implementation](docs/implementation.md) | Windows Server 2022 Active Directory, Entra Connect synchronization, hybrid device join, and automatic Intune enrollment. |
+| [Entra RBAC & Conditional Access](docs/entra-rbac-conditional-access.md) | Delegated administration, password-reset auditing, least-privilege enforcement, role revocation, and Conditional Access policy evaluation. |
+| [Intune Endpoint Security & Application Deployment](docs/intune-endpoint-security.md) | BitLocker encryption, Defender Firewall, SmartScreen, device compliance, and Win32 application deployment. |
+
+**Validation approach:** Configuration and deployment results were verified using Microsoft administration portals, audit and sign-in logs, and Windows PowerShell. All Conditional Access policies remained in Report-only mode during testing.
