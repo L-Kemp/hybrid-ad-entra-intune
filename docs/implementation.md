@@ -84,4 +84,56 @@ Implementation included:
 
 ## 6. Endpoint Security Configuration
 
-Created a Windows configuration profile
+Created and deployed Microsoft Intune configuration profiles to manage security settings on a hybrid Microsoft Entra joined Windows 11 Enterprise virtual machine.
+
+Implementation included:
+
+- Configuring Microsoft Defender SmartScreen through the Intune Settings Catalog.
+- Deploying a Windows Defender Firewall configuration profile.
+- Configuring and deploying a BitLocker encryption policy.
+- Assigning configuration policies to designated Microsoft Entra security groups.
+- Monitoring device-level policy deployment and configuration status.
+- Validating security enforcement through Windows PowerShell.
+
+### Configuration Deployment Results
+
+| Configuration Profile | Deployment Status |
+|---|---|
+| WIN11 - Security Baseline - Test | Succeeded |
+| Grindzik-Win11-Firewall-Baseline | Succeeded |
+| WIN11 - BitLocker Encryption - Test | Succeeded |
+
+### BitLocker Encryption Verification
+
+Verified operating system drive encryption using:
+
+`Get-BitLockerVolume -MountPoint "C:"`
+
+Results:
+
+- Volume Status: FullyEncrypted
+- Protection Status: On
+- Encryption Percentage: 100%
+- BitLocker recovery key successfully backed up to Microsoft Entra ID.
+
+### Windows Defender Firewall Verification
+
+Validated effective firewall settings using:
+
+`Get-NetFirewallProfile -PolicyStore ActiveStore`
+
+Results:
+
+| Profile | Enabled | Default Inbound | Default Outbound |
+|---|---|---|---|
+| Domain | True | Block | Allow |
+| Private | True | Block | Allow |
+| Public | True | Block | Allow |
+
+### Microsoft Defender SmartScreen
+
+Configured **Microsoft Defender SmartScreen** as Enabled through the Microsoft Edge settings category in the Intune Settings Catalog.
+
+Verified that the setting reported a successful deployment to the managed Windows 11 device.
+
+**Result:** All three configuration profiles reported successful deployment. Device-side PowerShell checks independently confirmed BitLocker encryption and effective Windows Defender Firewall settings.
